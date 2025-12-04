@@ -1,0 +1,93 @@
+
+<div class="row">
+  <div class="col-12">
+    <h2 class="mb-3">Daftar Siswa</h2>
+
+    <!-- tombol tambah -->
+    <a href="/siswa/add" class="btn btn-primary mb-3">
+      Tambah Data Siswa
+    </a>
+
+    <!-- flash (support beberapa var) -->
+    <% if ((typeof msg !== 'undefined' && msg) || (typeof success_msg !== 'undefined' && success_msg) || (typeof messages !== 'undefined' && messages.msg)) { %>
+      <div class="alert alert-success" role="alert">
+        <%= (typeof msg !== 'undefined' && msg) ? msg : (success_msg || (messages && messages.msg)) %>
+      </div>
+    <% } %>
+
+    <!-- kalau kosong -->
+    <% if (!siswas || siswas.length === 0) { %>
+      <div class="alert alert-danger fw-bold">
+        Data siswa masih kosong
+      </div>
+    <% } else { %>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-light">
+            <tr>
+              <th style="width:40px">No</th>
+              <th>Nama</th>
+              <th style="width:60px" class="text-center">JK</th>
+              <th style="width:120px" class="text-center">NISN</th>
+              <th style="width:170px">NIK</th>
+              <th style="width:150px">No. KK</th>
+              <th style="width:140px">Tingkat Kelas Saat Ini</th>
+              <th style="width:120px">Rombel</th>
+              <th style="width:110px">Tgl Masuk</th>
+              <th style="width:120px">Terdaftar Sebagai</th>
+              <th>Tempat Lahir</th>
+              <th style="width:130px" class="text-center">Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% siswas.forEach((siswa, i) => { %>
+              <tr>
+                <td class="text-center"><%= i + 1 %></td>
+                <td><%= siswa.nama %></td>
+                <td class="text-center"><%= siswa.jk %></td>
+                <td class="text-center"><%= siswa.nisn %></td>
+                <td class="text-nowrap"><%= siswa.nik %></td>
+                <td class="text-nowrap"><%= siswa.nokk %></td>
+                <td class="text-center"><%= siswa.tingkat %></td>
+                <td class="text-center"><%= siswa.rombel %></td>
+                <td class="text-center">
+                  <%= siswa.tgl_masuk ? new Date(siswa.tgl_masuk).toISOString().split('T')[0] : '' %>
+                </td>
+                <td class="text-center"><%= siswa.terdaftar %></td>
+                <td><%= siswa.ttl %></td>
+
+
+                <td class="text-center">
+                  <!-- tombol aksi tampil vertikal agar rapi -->
+                  <div class="d-grid gap-1">
+                    <a href="/siswa/<%= siswa.nisn %>" class="btn btn-success btn-sm">Detail</a>
+                    <a href="/siswa/edit/<%= siswa.nisn %>" class="btn btn-primary btn-sm">Edit</a>
+
+                    <form action="/siswa/delete" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                      <input type="hidden" name="nisn" value="<%= siswa.nisn %>">
+                      <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+    <% } %>
+  </div>
+</div>
+
+<!-- sedikit styling spesifik untuk memperkecil padding tabel agar mirip screenshot -->
+<style>
+  /* kecilkan padding sel tabel untuk tampilan padat */
+  .table td, .table th {
+    padding: 8px 10px;
+    vertical-align: middle;
+  }
+  /* biar teks NIK/NoKK tidak memecah layout */
+  .text-nowrap { white-space: nowrap; }
+</style>

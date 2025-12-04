@@ -1,0 +1,104 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <h3 class="mb-4 fw-bold text-center text-uppercase">Detail Data Siswa</h3>
+
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+
+          <div class="table-responsive">
+            <table class="table table-borderless align-middle mb-0 bubble-table">
+              <tbody>
+                <tr class="bubble-row">
+                  <th class="text-muted" style="width: 35%;">Nama Lengkap</th>
+                  <td class="fw-semibold"><%= siswa.nama || '-' %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">Jenis Kelamin</th>
+                  <td><%= siswa.jk === 'L' ? 'Laki-laki' : (siswa.jk === 'P' ? 'Perempuan' : '-') %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">NISN</th>
+                  <td><%= siswa.nisn || '-' %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">NIK</th>
+                  <td><%= siswa.nik || '-' %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">No. KK</th>
+                  <td><%= siswa.nokk || '-' %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">Tempat & Tanggal Lahir</th>
+                  <td><%= siswa.ttl || '-' %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">Tingkat Kelas</th>
+                  <td><%= siswa.tingkat || '-' %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">Rombel</th>
+                  <td><%= siswa.rombel || '-' %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">Terdaftar Sebagai</th>
+                  <td><%= siswa.terdaftar || '-' %></td>
+                </tr>
+
+                <tr class="bubble-row">
+                  <th class="text-muted">Tanggal Masuk</th>
+                  <td>
+                    <%= siswa.tgl_masuk 
+                      ? new Date(siswa.tgl_masuk).toISOString().split('T')[0] 
+                      : '-' 
+                    %>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="d-flex justify-content-between">
+            <a href="/siswa" class="btn btn-outline-secondary px-4">Kembali</a>
+            <a href="/siswa/edit/<%= siswa.nisn %>" class="btn btn-primary px-4">Edit Data</a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .bubble-table .bubble-row {
+    background: #f8f9fa; /* Abu-abu terang untuk bubble */
+    border-radius: 20px; /* Sudut bulat untuk efek bubble */
+    margin-bottom: 10px; /* Jarak antar bubble */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Shadow lembut */
+    padding: 10px 15px; /* Padding dalam bubble */
+    transition: transform 0.2s ease; /* Animasi hover */
+  }
+
+  .bubble-table .bubble-row:hover {
+    transform: scale(1.02); /* Efek zoom kecil saat hover */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* Shadow lebih kuat saat hover */
+  }
+
+  .bubble-table th, .bubble-table td {
+    border: none; /* Hapus border default */
+    background: transparent; /* Background transparan */
+  }
+</style>

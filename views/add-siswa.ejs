@@ -1,0 +1,147 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <h3 class="mb-4">Form Tambah Data Siswa</h3>
+
+      <% if (typeof errors != 'undefined') { %>
+        <div class="" role="alert">
+          <ul class="mb-0">
+            <% errors.forEach(function(error) { %>
+              <li><%= error.msg %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/siswa">
+
+        <!-- 1. Nama -->
+        <div class="mb-3">
+          <label class="form-label">Nama</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            name="nama"
+            value="<%= typeof old != 'undefined' ? old.nama : '' %>"
+            required
+          >
+        </div>
+
+        <!-- 2. JK -->
+        <div class="mb-3">
+          <label class="form-label">Jenis Kelamin</label>
+          <select class="form-control" name="jk" required>
+            <option value="">-- Pilih --</option>
+            <option value="L" <%= old?.jk === 'L' ? 'selected' : '' %>>L</option>
+            <option value="P" <%= old?.jk === 'P' ? 'selected' : '' %>>P</option>
+          </select>
+        </div>
+
+        <!-- 3. NISN -->
+        <div class="mb-3">
+          <label class="form-label">NISN</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            name="nisn"
+            value="<%= typeof old != 'undefined' ? old.nisn : '' %>"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            required
+          >
+        </div>
+
+        <!-- 4. NIK -->
+        <div class="mb-3">
+          <label class="form-label">NIK</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            name="nik"
+            value="<%= typeof old != 'undefined' ? old.nik : '' %>"
+            maxlength="16"
+            pattern="[0-9]{16}"
+            required
+          >
+        </div>
+
+        <!-- 5. No KK -->
+        <div class="mb-3">
+          <label class="form-label">No KK</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            name="nokk"
+            value="<%= typeof old != 'undefined' ? old.nokk : '' %>"
+            maxlength="16"
+            required
+          >
+        </div>
+
+        <!-- 6. Tingkat -->
+        <div class="mb-3">
+          <label class="form-label">Tingkat Kelas Saat Ini</label>
+          <select class="form-control" name="tingkat" required>
+            <option value="">-- Pilih --</option>
+            <option value="X" <%= old?.tingkat === 'X' ? 'selected' : '' %>>X</option>
+            <option value="XI" <%= old?.tingkat === 'XI' ? 'selected' : '' %>>XI</option>
+            <option value="XII" <%= old?.tingkat === 'XII' ? 'selected' : '' %>>XII</option>
+          </select>
+        </div>
+
+        <!-- 7. Rombel -->
+        <div class="mb-3">
+          <label class="form-label">Rombel</label>
+          <select class="form-control" name="rombel" required>
+            <option value="">-- Pilih --</option>
+            <option value="PPLG 1" <%= old?.rombel === 'PPLG 1' ? 'selected' : '' %>>PPLG 1</option>
+            <option value="PPLG 2" <%= old?.rombel === 'PPLG 2' ? 'selected' : '' %>>PPLG 2</option>
+            <option value="RPL 1" <%= old?.rombel === 'RPL 1' ? 'selected' : '' %>>RPL 1</option>
+            <option value="RPL 2" <%= old?.rombel === 'RPL 2' ? 'selected' : '' %>>RPL 2</option>
+          </select>
+        </div>
+
+        <!-- 8. Tanggal Masuk -->
+        <div class="mb-4">
+          <label class="form-label">Tanggal Masuk</label>
+          <input 
+            type="date" 
+            class="form-control" 
+            name="tgl_masuk"
+            value="<%= typeof old != 'undefined' ? old.tgl_masuk : '' %>"
+            max="<%= new Date().toISOString().split('T')[0] %>"
+            required
+          >
+        </div>
+
+        <!-- 9. Terdaftar -->
+        <div class="mb-3">
+          <label class="form-label">Terdaftar</label>
+          <select class="form-control" name="terdaftar" required>
+            <option value="">-- Pilih --</option>
+            <option value="Siswa Baru" <%= old?.terdaftar === 'Siswa Baru' ? 'selected' : '' %>>Siswa Baru</option>
+            <option value="Pindahan" <%= old?.terdaftar === 'Pindahan' ? 'selected' : '' %>>Pindahan</option>
+          </select>
+        </div>
+
+        <!-- 10. Tempat Lahir -->
+        <div class="mb-3">
+          <label class="form-label">Tempat Lahir</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            name="ttl"
+            value="<%= typeof old != 'undefined' ? old.ttl : '' %>"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Simpan Data Siswa
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
